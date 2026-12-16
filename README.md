@@ -1,5 +1,10 @@
-Tugas-Besar-Sistemb/
-├── frontend/  
+# Tugas Besar Sistem Basis Data
+
+## Project Structure
+
+```text
+Tugas-Besar-SistemBasisData/
+├── frontend/
 │ ├── index.html
 │ ├── css/
 │ └── js/
@@ -48,11 +53,11 @@ Tugas-Besar-Sistemb/
 │ └── response/
 │ └── response.go # Standardized JSON response helpers (Success, Error, Paginated)
 ├── .env # Local environment variables (gitignored)
-│ ├── go.mod  
+│ ├── go.mod
 │ ├── go.sum
 │ ├── Dockerfile # Resep build image Go untuk docker-compose
 │ └── .env.example # Contoh environment variables (kunci AES, DB user/pass)
-├── database/  
+├── database/
 │ ├── schema.sql # Phase 1: CREATE TABLE, PK, FK, Index
 │ ├── rbac_security.sql # Phase 6: CREATE ROLE, GRANT, REVOKE, View, Audit Trigger
 │ └── seed_sample.sql # dump kecil 1.000 baris untuk dikumpulkan
@@ -68,3 +73,27 @@ Tugas-Besar-Sistemb/
 ├── .gitignore #
 ├── docker-compose.yml # MySQL 8.x + Backend + Frontend
 └── README.md
+```
+
+## Run the Application
+
+Make sure that there are no old container `mysql-rental` on port `3307`, then run:
+
+```bash
+docker-compose up -d --build
+```
+
+## Generate data
+
+```bash
+cd scripts
+python -m venv venv
+# Windows PowerShell:
+.\venv\Scripts\Activate.ps1
+# Linux/macOS:
+# source venv/bin/activate
+
+pip install -r requirements.txt
+python seed_master_tables.py
+python generate_data.py
+```
