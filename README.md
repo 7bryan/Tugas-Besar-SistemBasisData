@@ -1,5 +1,7 @@
 # Tugas Besar Sistem Basis Data
 
+[![CI](https://github.com/7bryan/snip/actions/workflows/ci.yml/badge.svg)](https://github.com/7bryan/Tugas-Besar-SistemBasisData/actions/workflows/ci.yml)
+
 ## Project Structure
 
 ```text
